@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Loan Checker – EMI Calculator</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<!-- PyScript -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+
+<style>
+/* ===== Base ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f6f7f5;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+header{
+  background:#2d3e50;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:color 0.3s;
+}
+nav a:hover{ color:#d4b860; }
+
+/* ===== Container ===== */
+.container {
+    flex: 1;
+    padding: 40px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Calculator Box ===== */
+.calc-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    width: 900px;       /* bigger width to fit both */
+    max-width: 95%;
+    display: flex;      /* horizontal layout */
+    gap: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+.calc-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+/* ===== Sliders ===== */
+.sliders {
+    flex: 1.2;
+}
+.sliders h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d3e50;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+input[type="range"] {
+    width: 100%;
+    margin-top: 6px;
+}
+.value {
+    font-weight: bold;
+    float: right;
+}
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-top: 2px;
+    color: #444;
+}
+
+/* ===== Results Box ===== */
+.results {
+    flex: 1;            /* take other 50% width */
+    background: #f1f1f1;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.results h3 {
+    margin-bottom: 12px;
+    color: #2d3e50;
+}
+.results p {
+    margin: 8px 0;
+    font-weight: 600;
+    color: #222;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .calc-box { 
+      flex-direction: column; 
+      width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.htm" class="logo"><i class="fa-solid fa-building-columns"></i> Smart Loan Checker</a>
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="bank.html">Eligibility</a>
+    <a href="emiclaculater.html">EMI Calculator</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Calculator Box -->
+  <div class="calc-box">
+
+    <!-- Left Sliders -->
+    <div class="sliders">
+      <h2>🏦 Loan EMI Calculator</h2>
+
+      <label>Loan Amount: <span id="loanAmountVal" class="value">1,000,000</span></label>
+      <input type="range" id="loanAmount" min="50000" max="20000000" step="10000" value="1000000" py-change="calculate_emi">
+      <div class="slider-labels"><span>50K</span><span>2 Cr</span></div>
+
+      <label>Loan Tenure (Years): <span id="loanTenureVal" class="value">10</span></label>
+      <input type="range" id="loanTenure" min="1" max="30" value="10" py-change="calculate_emi">
+      <div class="slider-labels"><span>1 Yr</span><span>30 Yrs</span></div>
+
+      <label>Interest Rate (%): <span id="interestRateVal" class="value">8.5</span></label>
+      <input type="range" id="interestRate" min="5" max="15" step="0.1" value="8.5" py-change="calculate_emi">
+      <div class="slider-labels"><span>5%</span><span>15%</span></div>
+    </div>
+
+    <!-- Right Results -->
+    <div class="results" id="resultBox">
+      <h3>Detailed Calculations</h3>
+      <p>📌 EMI: <span id="emiVal">0</span></p>
+      <p>💰 Total Interest: <span id="interestVal">0</span></p>
+      <p>🏦 Total Payment: <span id="paymentVal">0</span></p>
+    </div>
+
+  </div>
+
+</div>
+
+<py-script>
+def calculate_emi(event=None):
+    import js
+    P = float(js.document.getElementById("loanAmount").value)
+    years = int(js.document.getElementById("loanTenure").value)
+    rate = float(js.document.getElementById("interestRate").value)
+
+    # Update labels
+    js.document.getElementById("loanAmountVal").innerText = f"{int(P):,}"
+    js.document.getElementById("loanTenureVal").innerText = str(years)
+    js.document.getElementById("interestRateVal").innerText = str(rate)
+
+    # EMI Calculation
+    N = years * 12
+    R = rate / (12*100)
+    EMI = (P * R * (1+R)**N) / ((1+R)**N - 1)
+    total_payment = EMI * N
+    total_interest = total_payment - P
+
+    # Update Results
+    js.document.getElementById("emiVal").innerText = f"₹{EMI:,.2f}"
+    js.document.getElementById("interestVal").innerText = f"₹{total_interest:,.2f}"
+    js.document.getElementById("paymentVal").innerText = f"₹{total_payment:,.2f}"
+
+# Run once initially
+calculate_emi()
+</py-script>
+
+</body>
+</html>

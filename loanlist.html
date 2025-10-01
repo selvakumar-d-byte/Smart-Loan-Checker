@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Eligibility Portal - Smart Loan Checker</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* ===== Base ===== */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f6f7f5;
+  color:#222;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== Header (same as main page) ===== */
+header{
+  background:#2d3e50;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:color 0.3s;
+}
+nav a:hover{ color:#d4b860; }
+
+/* ===== Container ===== */
+.container{
+  flex:1;
+  padding:5% 5% 5%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* ===== Loan Card ===== */
+.loan-card{
+  background:#fff;
+  border:2px solid #888;
+  border-radius:16px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+.loan-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.18);
+}
+.loan-card i{
+  font-size:2rem;
+  color:#2d3e50;
+  margin-bottom:12px;
+}
+.loan-card h2{
+  font-size:1.1rem;
+  margin:10px 0 18px;
+  color:#2d3e50;
+  font-weight:600;
+}
+
+/* ===== Button ===== */
+.loan-btn{
+  display:inline-block;
+  padding:10px 20px;
+  border:none;
+  border-radius:12px;
+  background:#2d3e50;
+  color:#fff;
+  font-weight:600;
+  font-size:0.95rem;
+  text-decoration:none;
+  transition:background 0.3s, transform 0.3s;
+  cursor:pointer;
+}
+.loan-btn:hover{
+  background:#445a73;
+  transform:scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <a href="index.htm" class="logo"><i class="fa-solid fa-building-columns"></i> Smart Loan Checker</a>
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="bank.html">Eligibility</a>
+    <a href="emiclaculater.html">EMI Calculator</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- Loan List Cards -->
+<div class="container">
+
+  <div class="loan-card">
+    <i class="fa-solid fa-house"></i>
+    <h2>Home Loan</h2>
+    <a href="homeloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-user"></i>
+    <h2>Personal Loan</h2>
+    <a href="personalloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-graduation-cap"></i>
+    <h2>Education Loan</h2>
+    <a href="educationalloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-car"></i>
+    <h2>Car Loan</h2>
+    <a href="carloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-bicycle"></i>
+    <h2>Two-Wheeler Loan</h2>
+    <a href="twowheelerloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-coins"></i>
+    <h2>Gold Loan</h2>
+    <a href="goldloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-building"></i>
+    <h2>Business Loan</h2>
+    <a href="businessloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-credit-card"></i>
+    <h2>Credit Card Loan</h2>
+    <a href="creditcard.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-house-chimney"></i>
+    <h2>Loan Against Property</h2>
+    <a href="loanagainstproperty.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-wheat-awn"></i>
+    <h2>Agriculture Loan</h2>
+    <a href="agriloan.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-mobile-screen"></i>
+    <h2>Consumer Durable Loan</h2>
+    <a href="consumer.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-hospital"></i>
+    <h2>Medical Loan</h2>
+    <a href="medical.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+  <div class="loan-card">
+    <i class="fa-solid fa-rocket"></i>
+    <h2>Startup Loan</h2>
+    <a href="startup.html" class="loan-btn">Check Eligibility</a>
+  </div>
+
+</div>
+</body>
+</html>

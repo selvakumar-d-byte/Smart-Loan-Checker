@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Loan Checker</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* ===== Base ===== */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f6f7f5;
+  color:#222;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== Header ===== */
+header{
+  background:#2d3e50;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:color 0.3s;
+}
+nav a:hover{ color:#d4b860; }
+
+/* ===== Hero Section (Full View) ===== */
+.hero{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:40px;
+  padding:40px 5%;
+}
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+.hero-left h1{
+  font-size:2.4rem;
+  font-weight:700;
+  color:#2d3e50;
+  margin:0;
+}
+.hero-left p{
+  font-size:1.05rem;
+  line-height:1.6;
+  color:#444;
+  margin:0;
+}
+
+/* Boxes under text */
+.hero-boxes{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  padding-top: 25px;
+}
+.box{
+  background:#fff;
+  padding:20px;
+  width: 300px;
+  border: 1.7px solid #444;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+.box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.2);
+}
+.box h2{
+  font-size:1.2rem;
+  margin-bottom:12px;
+  color:#2d3e50;
+}
+.box p{
+  font-size:0.95rem;
+  margin:8px 0;
+  color:#444;
+}
+.box p i{ margin-right:6px; color:#2d3e50; }
+.box .btn{
+  margin-top:12px;
+  padding:8px 18px;
+  font-size:0.9rem;
+  border:none;
+  border-radius:12px;
+  background:#2d3e50;  /* olive green */
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+.box .btn:hover{
+  background:#66753e;
+  transform:scale(1.05);
+}
+
+/* Right Image */
+.hero img{
+    width:700px;          /* 100% இருந்து 80% ஆக குறைப்பு */
+    height: 700px;
+    max-width:420px;    /* அதிகபட்ச அகலம் fix 420px */
+    max-height:60vh;    /* உயரம் 60% of viewport height */
+    object-fit:cover;
+    border-radius:16px;
+    text-align: center;
+    margin-left: 0px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .hero-boxes{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.htm" class="logo"><i class="fa-solid fa-building-columns"></i> Smart Loan Checker</a>
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="bank.html">Eligibility</a>
+    <a href="emiclaculater.html">EMI Calculator</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <!-- Left side -->
+  <div class="hero-left">
+    <div>
+      <h1>Be part of success</h1>
+      <p>Smart Loan Checker helps you instantly check loan eligibility across multiple banks and plan your finances with an integrated EMI Calculator.</p>
+    </div>
+
+    <div class="hero-boxes">
+      <div class="box">
+        <h2><i class="fa-solid fa-building-columns"></i> Loan Eligibility</h2>
+        <p><i class="fa-solid fa-check-circle"></i> Instant Eligibility Check</p>
+        <p><i class="fa-solid fa-paper-plane"></i> Send to Bank</p>
+        <a href="bank.html"><button class="btn"><i class="fa-solid fa-arrow-right"></i> Go to Eligibility</button></a>
+      </div>
+
+      <div class="box">
+        <h2><i class="fa-solid fa-calculator"></i> EMI Calculator</h2>
+        <p><i class="fa-solid fa-check-circle"></i> Calculate EMI</p>
+        <p><i class="fa-solid fa-chart-line"></i> Total Repayment</p>
+        <a href="emiclaculater.html"><button class="btn"><i class="fa-solid fa-arrow-right"></i> Go to Calculator</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <img src="bank image.jpg" alt="Banking illustration">
+</section>
+
+</body>
+</html>

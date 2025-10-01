@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Loan Checker – Personal Loan Eligibility</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<!-- PyScript -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+
+<style>
+/* ===== Base ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f6f7f5;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+header{
+  background:#2d3e50;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:color 0.3s;
+}
+
+/* ===== Container & Form Box ===== */
+.container {
+    flex: 1;
+    padding: 20px 20px 60px;
+    display: flex;
+    justify-content: center;
+}
+.form-box {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    padding: 30px 25px;
+    width: 420px;
+    max-width: 95%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.form-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d3e50;
+}
+
+/* ===== Fieldset & Labels ===== */
+fieldset {
+    border: 2px solid #d1d1d1;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+legend {
+    font-weight: 600;
+    color: #2d3e50;
+}
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* ===== Inputs & Selects ===== */
+input, select {
+    width: 100%;
+    padding: 10px 14px;
+    margin-top: 6px;
+    border: 1.5px solid #444;
+    border-radius: 8px;
+    background: rgba(232,232,232,0.85);
+    color: #000;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus, select:focus {
+    border-color: #444;
+    box-shadow: 0 0 8px rgba(68,68,68,1);
+    background: rgba(232,232,232,0.95);
+}
+
+/* ===== Buttons ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background: #2d3e50;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+button:hover {
+    background: #445a73;
+    transform: scale(1.03);
+}
+
+/* ===== Result Messages ===== */
+#result {
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+.success {
+    color: #2e7d32;
+    background: rgba(46,125,50,0.15);
+}
+.error {
+    color: #c62828;
+    background: rgba(198,40,40,0.15);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.htm" class="logo"><i class="fa-solid fa-building-columns"></i> Smart Loan Checker</a>
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="bank.html">Eligibility</a>
+    <a href="emicalculator.html">EMI Calculator</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-box">
+    <h2>💳 Personal Loan Eligibility</h2>
+
+    <form id="personalForm" method="POST">
+      <!-- Web3Forms Hidden Fields -->
+      <input type="hidden" name="access_key" value="8fdf7c37-f11e-48fc-bcf2-d5abf65ba573">
+      <input type="hidden" name="from_name" value="Smart Loan Checker">
+      <input type="hidden" name="subject" value="New Personal Loan Application">
+
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label>Name:</label>
+        <input id="name" name="Name" type="text" required>
+        <label>Age:</label>
+        <input id="age" name="Age" type="number" min="21" max="58" required>
+        <label>Address:</label>
+        <input id="address" name="Address" type="text" required>
+        <label>Aadhar ID Proof:</label>
+        <input id="idproof" name="Aadhar" type="text" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Employment Details</legend>
+        <label>Company Name:</label>
+        <input id="company" name="Company" type="text">
+        <label>Job Type:</label>
+        <input id="jobtype" name="Job Type" type="text">
+        <label>Salary Slip (Yes/No):</label>
+        <input id="salaryslip" name="Salary Slip" type="text" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Financial Details</legend>
+        <label>Monthly Income (₹):</label>
+        <input id="income" name="Income" type="number" required>
+        <label>Monthly Expenses (₹):</label>
+        <input id="expenses" name="Expenses" type="number" required>
+        <label>Credit Score:</label>
+        <input id="credit" name="Credit Score" type="number" min="300" max="900" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Loan Details</legend>
+        <label>Loan Amount Requested (₹):</label>
+        <input id="loan" name="Loan Amount" type="number" required>
+        <label>Tenure (Years):</label>
+        <input id="tenure" name="Tenure" type="number" min="1" max="5" required>
+        <label>Purpose of Loan:</label>
+        <input id="purpose" name="Purpose" type="text">
+      </fieldset>
+
+      <button type="button" py-click="check">Check Eligibility</button>
+      <button type="submit" id="sendBtn" style="display:none;">Send to Bank</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+</div>
+
+<!-- PyScript Eligibility Checker -->
+<py-script>
+from js import document
+
+def check(event=None):
+    result = document.getElementById("result")
+    send_btn = document.getElementById("sendBtn")
+    send_btn.style.display = "none"
+    try:
+        name = document.getElementById("name").value
+        age = int(document.getElementById("age").value)
+        income = int(document.getElementById("income").value)
+        expenses = int(document.getElementById("expenses").value)
+        loan_amt = int(document.getElementById("loan").value)
+        tenure = int(document.getElementById("tenure").value)
+        credit = int(document.getElementById("credit").value)
+        salaryslip = document.getElementById("salaryslip").value.lower()
+
+        if age < 21 or age > 58:
+            result.innerHTML = "❌ Not Eligible: Age 21–58."
+            result.className = "error"; return
+        if loan_amt < 50000 or loan_amt > 4000000:
+            result.innerHTML = "❌ Loan ₹50k–₹40L."
+            result.className = "error"; return
+        if income < 15000 or income > 25000:
+            result.innerHTML = "❌ Monthly income ₹15k–₹25k."
+            result.className = "error"; return
+        if credit < 700 or credit > 900:
+            result.innerHTML = "❌ Credit Score 700–900."
+            result.className = "error"; return
+        if tenure < 1 or tenure > 5:
+            result.innerHTML = "❌ Tenure 1–5 years."
+            result.className = "error"; return
+        if expenses >= income:
+            result.innerHTML = "❌ Expenses cannot exceed income."
+            result.className = "error"; return
+        if salaryslip != "yes":
+            result.innerHTML = "❌ Salary slip required."
+            result.className = "error"; return
+
+        result.innerHTML = f"✅ Congratulations {name}, You are Eligible!"
+        result.className = "success"
+        send_btn.style.display = "block"
+
+    except:
+        result.innerHTML = "⚠️ Fill all fields correctly!"
+        result.className = "error"
+        send_btn.style.display = "none"
+</py-script>
+
+<!-- JS Submit to Web3Forms -->
+<script>
+const form = document.getElementById("personalForm");
+const resultDiv = document.getElementById("result");
+const sendBtn = document.getElementById("sendBtn");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+    sendBtn.disabled = true;
+    const formData = new FormData(form);
+
+    fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            window.location.href = "thank.html";
+        } else {
+            resultDiv.innerHTML = "⚠️ Submission failed!";
+            resultDiv.className = "error";
+            sendBtn.disabled = false;
+        }
+    })
+    .catch(() => {
+        resultDiv.innerHTML = "⚠️ Something went wrong!";
+        resultDiv.className = "error";
+        sendBtn.disabled = false;
+    });
+});
+</script>
+
+</body>
+</html>

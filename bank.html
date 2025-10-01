@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Your Bank - Smart Loan Checker</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* ===== Base ===== */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f6f7f5;
+  color:#222;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* ===== Header ===== */
+header{
+  background:#2d3e50;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:color 0.3s;
+}
+
+/* ===== Main Container ===== */
+.main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  padding:40px 20px;
+}
+
+.container{
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  padding:40px 30px;
+  border-radius:20px;
+  max-width:700px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  animation:fadeIn 1s ease;
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:30px;
+  background:linear-gradient(45deg,#2d3e50,#7a8a4d);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:700;
+}
+
+/* ===== Section Titles ===== */
+.section-title{
+  margin-top:25px;
+  margin-bottom:15px;
+  font-weight:600;
+  font-size:1.3rem;
+  display:inline-block;
+  color:#2d3e50;
+  position:relative;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  height:3px;
+  width:100%;
+  background:linear-gradient(90deg,#2d3e50,#7a8a4d);
+  margin-top:5px;
+  border-radius:2px;
+  box-shadow:0 0 6px rgba(45,62,80,0.3);
+}
+
+/* ===== Bank Buttons ===== */
+.bank-btn{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:14px;
+  font-size:1rem;
+  font-weight:600;
+  border:2px solid transparent;
+  border-radius:14px;
+  cursor:pointer;
+  padding-right: 0px;
+  background:linear-gradient(45deg,#7a8a4d,#2d3e50);
+  color:#fff;
+  text-decoration:none;
+  transition:all 0.35s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.bank-btn:hover{
+  background:linear-gradient(45deg,#2d3e50,#7a8a4d);
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 0 15px rgba(45,62,80,0.4);
+  border:2px solid #7a8a4d;
+}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;
+  padding:18px;
+  font-size:0.95rem;
+  color:#555;
+  background:#f1f8f6;
+  border-top:1px solid #d0e3e0;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-60px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:800px){
+  .container{padding:30px 20px;}
+  h2{font-size:1.7rem;}
+  .section-title{font-size:1.1rem;}
+  .bank-btn{font-size:0.95rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.htm" class="logo"><i class="fa-solid fa-building-columns"></i> Smart Loan Checker</a>
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="bank.html">Eligibility</a>
+    <a href="emiclaculater.html">EMI Calculator</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="main">
+  <div class="container">
+    <h2><i class="fa-solid fa-university"></i> Choose Your Bank</h2>
+
+    <div class="section-title">Public Sector Banks</div> 
+    <a href="loanlist.html" class="bank-btn">State Bank of India</a> 
+    <a href="loanlist.html" class="bank-btn">Punjab National Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Bank of Baroda</a> 
+    <a href="loanlist.html" class="bank-btn">Canara Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Union Bank of India</a> 
+    <a href="loanlist.html" class="bank-btn">Bank of India</a> 
+    <a href="loanlist.html" class="bank-btn">Indian Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Central Bank of India</a> 
+    <a href="loanlist.html" class="bank-btn">UCO Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Indian Overseas Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Bank of Maharashtra</a> 
+    <a href="loanlist.html" class="bank-btn">Punjab & Sind Bank</a> 
+    
+    <div class="section-title">Private Sector Banks</div> 
+    <a href="loanlist.html" class="bank-btn">HDFC Bank</a> 
+    <a href="loanlist.html" class="bank-btn">ICICI Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Axis Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Kotak Mahindra Bank</a> 
+    <a href="loanlist.html" class="bank-btn">IndusInd Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Yes Bank</a> 
+    <a href="loanlist.html" class="bank-btn">IDFC FIRST Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Federal Bank</a> 
+    <a href="loanlist.html" class="bank-btn">South Indian Bank</a> 
+    <a href="loanlist.html" class="bank-btn">RBL Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Bandhan Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Dhanlaxmi Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Karnataka Bank</a> 
+    <a href="loanlist.html" class="bank-btn">City Union Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Tamilnad Mercantile Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Nainital Bank</a> 
+    <a href="loanlist.html" class="bank-btn">CSB Bank</a> 
+    <a href="loanlist.html" class="bank-btn">Jammu & Kashmir Bank</a> 
+    <a href="loanlist.html" class="bank-btn">DBS Bank India</a> 
+    <a href="loanlist.html" class="bank-btn">Karur Vysya Bank</a>
+  </div>
+</div>
+
+<footer>© 2025 Smart Loan Checker | All Rights Reserved</footer>
+
+</body>
+</html>
